@@ -1,0 +1,44 @@
+
+name: OSV Analyzer — Build and Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+
+      - name: Run tests
+        run: go test ./...
+
+      - name: Static analysis
+        run: go vet ./...
+
+      - name: Build Windows x64 EXE
+        run: |
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 \
+          go build -trimpath \
+          -ldflags="-s -w -H=windowsgui" \
+          -o OSV_Analyzer.exe .
+
+      - name: Upload Windows EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: OSV_Analyzer-Windows-x64
+          path: OSV_Analyzer.exe
+          if-no-files-found: error
+          retention-days: 30
