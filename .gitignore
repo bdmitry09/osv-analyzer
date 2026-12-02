@@ -1,0 +1,19 @@
+# Windows binaries / build output
+*.exe
+*.dll
+*.syso
+/dist/
+/build/
+
+# Local accounting source files and generated reports (do not commit company data)
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+
+# Logs and temporary files
+*.log
+*.tmp
+~$*
+.DS_Store
+Thumbs.db
